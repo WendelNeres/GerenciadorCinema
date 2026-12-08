@@ -4,7 +4,6 @@ package org.openjfx.model;
 public class Filme {
     private String titulo;
     private String genero;
-    //String de primeiro momento
     private int duracaoMinutos;
     private int classificacaoIndicativa;
     private String sinopse;
