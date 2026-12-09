@@ -29,6 +29,25 @@ Se os dois comandos exibirem a versão instalada, o Java está configurado corre
 
 ## 2. Baixar o projeto
 
+## Como executar agora
+Uma mudança importante: o projeto agora utiliza Maven para gerenciar as dependências do JavaFX.
+1. Extraia o ZIP.
+2. Abra a pasta cinema no VS Code.
+3. Abra o terminal nessa pasta.
+4. Execute:
+mvn clean javafx:run
+
+
+O Maven baixará as dependências necessárias.
+Uma observação importante
+Consegui verificar a compilação das quatro classes de negócio (Filme, Sala, Sessao e Ingresso). Não consegui executar a compilação completa da interface neste ambiente porque o Maven não está instalado.
+
+Minha sugestão: antes de entregar no sábado, abra o projeto no seu computador e execute o comando acima.
+
+Se aparecer algum erro, mande um print para mim. Vamos corrigir até o sistema funcionar corretamente.
+
+Quero que você consiga entregar um trabalho que realmente utilize JavaFX, e não apenas uma interface Swing disfarçada.
+
 Clone o repositório:
 
 ```bash
