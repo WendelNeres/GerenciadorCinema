@@ -1,54 +1,48 @@
 # 🎬 Sistema de Gerenciamento de Sessões de Cinema
 
-Aplicação desenvolvida em Java para gerenciamento de um cinema, permitindo organizar filmes, salas de projeção, sessões e venda de ingressos.
+Aplicação desenvolvida em Java com **JavaFX**, destinada ao gerenciamento de um cinema. O sistema permite organizar filmes, salas de projeção, sessões e vendas de ingressos por meio de uma interface gráfica.
 
 ## 1. Requisitos para executar o projeto
 
 Antes de executar o sistema, é necessário instalar:
 
 - **Java JDK 17 ou superior** (recomendado: JDK 17 ou 21).
+- **Apache Maven** (ou utilizar o Maven integrado ao projeto, caso disponível).
 - **Visual Studio Code** (opcional, mas recomendado).
 - **Extension Pack for Java**, extensão do VS Code para desenvolvimento Java.
 
-### Instalar o Java JDK
+### Instalação do Java JDK
 
-1. Acesse o site: https://adoptium.net/temurin/releases/
+1. Acesse: https://adoptium.net/temurin/releases/
 2. Selecione a versão 17 ou superior.
-3. Escolha o sistema operacional Windows.
-4. Baixe e instale o arquivo `.msi`.
-5. Durante a instalação, habilite as opções de configuração do PATH e JAVA_HOME, caso sejam apresentadas.
+3. Escolha o sistema operacional correspondente.
+4. Baixe e instale o arquivo de instalação.
+5. Durante a instalação, habilite as opções de configuração do `PATH` e `JAVA_HOME`, caso sejam apresentadas.
 
-Após instalar, abra o CMD ou terminal do VS Code e execute:
+Após a instalação, abra o CMD ou terminal e execute:
 
 ```bash
 java -version
 javac -version
 ```
 
-Se os dois comandos exibirem a versão instalada, o Java está configurado corretamente.
+Se os comandos exibirem a versão instalada, o Java está configurado corretamente.
+
+### Instalação do Maven
+
+Caso o Maven não esteja instalado, acesse:
+
+https://maven.apache.org/download.cgi
+
+Após a instalação e configuração das variáveis de ambiente, verifique:
+
+```bash
+mvn -version
+```
 
 ## 2. Baixar o projeto
 
-## Como executar agora
-Uma mudança importante: o projeto agora utiliza Maven para gerenciar as dependências do JavaFX.
-1. Extraia o ZIP.
-2. Abra a pasta cinema no VS Code.
-3. Abra o terminal nessa pasta.
-4. Execute:
-mvn clean javafx:run
-
-
-O Maven baixará as dependências necessárias.
-Uma observação importante
-Consegui verificar a compilação das quatro classes de negócio (Filme, Sala, Sessao e Ingresso). Não consegui executar a compilação completa da interface neste ambiente porque o Maven não está instalado.
-
-Minha sugestão: antes de entregar no sábado, abra o projeto no seu computador e execute o comando acima.
-
-Se aparecer algum erro, mande um print para mim. Vamos corrigir até o sistema funcionar corretamente.
-
-Quero que você consiga entregar um trabalho que realmente utilize JavaFX, e não apenas uma interface Swing disfarçada.
-
-Clone o repositório:
+Clone o repositório utilizando:
 
 ```bash
 git clone URL_DO_REPOSITORIO
@@ -60,104 +54,81 @@ Entre na pasta do projeto:
 cd cinema
 ```
 
-Outra opção é baixar o projeto diretamente pelo botão **Code → Download ZIP** no GitHub e extrair os arquivos.
+Outra opção é acessar o repositório no GitHub, clicar em **Code → Download ZIP** e extrair os arquivos.
 
 ## 3. Estrutura do projeto
 
-A organização esperada dos arquivos é:
+A organização dos arquivos segue a estrutura abaixo:
 
 ```text
 cinema/
 │
-├── cinema/
-│   ├── CinemaApp.java
-│   ├── Filme.java
-│   ├── Sala.java
-│   ├── Sessao.java
-│   └── Ingresso.java
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── cinema/
+│       │       ├── CinemaApp.java
+│       │       ├── Filme.java
+│       │       ├── Sala.java
+│       │       ├── Sessao.java
+│       │       └── Ingresso.java
+│       │
+│       └── resources/
 │
+├── pom.xml
 └── README.md
 ```
 
-**Importante:** os arquivos Java devem permanecer dentro da pasta `cinema`, respeitando os nomes das classes e os pacotes declarados no código.
+**Importante:** mantenha a estrutura de diretórios e os nomes dos arquivos conforme apresentados no projeto. O arquivo `pom.xml` contém as configurações do Maven e as dependências necessárias para utilização do JavaFX.
 
 ## 4. Abrir o projeto no Visual Studio Code
 
 1. Abra o Visual Studio Code.
-2. Clique em **File → Open Folder** (Arquivo → Abrir Pasta).
-3. Selecione a pasta principal do projeto.
-4. Aguarde o VS Code carregar os arquivos.
+2. Selecione **File → Open Folder** (Arquivo → Abrir Pasta).
+3. Escolha a pasta principal do projeto, onde está localizado o arquivo `pom.xml`.
+4. Aguarde o carregamento dos arquivos e das dependências.
 5. Abra o terminal em **Terminal → New Terminal**.
 
-## 5. Compilar o projeto
+## 5. Compilar e executar o projeto
 
-No terminal, certifique-se de estar na pasta principal do projeto, aquela que contém a subpasta `cinema`.
+O projeto utiliza **Apache Maven** para gerenciar as dependências e executar a aplicação JavaFX.
 
-Execute:
+No terminal, certifique-se de estar na pasta principal do projeto, onde está localizado o arquivo `pom.xml`.
 
-```powershell
-javac cinema\*.java
+Execute o comando:
+
+```bash
+mvn clean javafx:run
 ```
 
-Esse comando compila todos os arquivos Java da aplicação.
+O Maven realizará automaticamente as seguintes operações:
 
-Se não aparecer nenhuma mensagem de erro, a compilação foi concluída.
+- Limpeza dos arquivos gerados em compilações anteriores.
+- Download das dependências necessárias.
+- Compilação dos arquivos Java.
+- Inicialização da aplicação JavaFX.
 
-## 6. Executar o sistema
+Após a execução, a interface gráfica do sistema deverá ser exibida.
 
-Após compilar, execute:
+**Observação:** na primeira execução, o Maven poderá levar alguns minutos para baixar as dependências necessárias.
 
-```powershell
-java cinema.CinemaApp
-```
+## 6. Possíveis problemas e soluções
 
-O sistema deverá iniciar no terminal, apresentando a interface de gerenciamento de sessões de cinema.
+### Erro: 'java' ou 'javac' não é reconhecido
 
-## 7. Possíveis problemas e soluções
-
-### Erro: 'javac' não é reconhecido
-
-**Causa:** o JDK não está instalado ou não foi configurado no PATH.
+**Causa:** o JDK não está instalado corretamente ou não foi configurado no PATH.
 
 **Solução:**
-- Instale o JDK.
-- Verifique a configuração das variáveis de ambiente.
+- Verifique se o JDK está instalado.
+- Confira as variáveis de ambiente `PATH` e `JAVA_HOME`.
 - Feche e abra novamente o terminal.
-- Teste `javac -version`.
+- Execute `java -version` e `javac -version`.
 
-### Erro: Could not find or load main class
+### Erro: 'mvn' não é reconhecido
 
-**Causa:** o comando foi executado na pasta errada ou o pacote da classe principal não corresponde à estrutura de diretórios.
+**Causa:** o Maven não está instalado ou não foi configurado no PATH.
 
 **Solução:**
-- Entre na pasta principal do projeto.
-- Confira se existe a pasta `cinema`.
-- Verifique se `CinemaApp.java` contém `package cinema;`, quando aplicável.
-- Compile novamente antes de executar.
-
-### Erro: ClassNotFoundException
-
-**Causa:** a classe não foi compilada ou o caminho de execução está incorreto.
-
-**Solução:** execute novamente:
-
-```powershell
-javac cinema\*.java
-java cinema.CinemaApp
-```
-
-## 8. Tecnologias utilizadas
-
-- Java
-- JDK
-- Visual Studio Code
-
-## 9. Observações
-
-- Não é necessário instalar banco de dados para executar a versão atual, caso o código não utilize conexão externa.
-- Os arquivos `.class` são gerados automaticamente durante a compilação.
-- Recomenda-se utilizar a mesma versão do JDK ou uma versão compatível para evitar problemas de execução.
-
----
-
-**Projeto acadêmico — Sistema de Gerenciamento de Sessões de Cinema.**
+- Instale o Apache Maven.
+- Configure a variável de ambiente `MAVEN_HOME`, se necessário.
+- Adicione a pasta `bin` do
