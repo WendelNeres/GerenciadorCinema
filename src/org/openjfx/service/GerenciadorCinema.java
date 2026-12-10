@@ -52,7 +52,7 @@ public class GerenciadorCinema {
     public void adicionaFilmeEmCartaz(Filme filme, int numeroSala){}
     public void removeFilmeEmCartaz(Filme filme, int numeroSala){}
     public void cadastraSessao (Sessao sessao){
-        
+
     }
 
     public void compraIngresso(Sessao sessao, int numeroAssento){}
@@ -63,6 +63,7 @@ public class GerenciadorCinema {
 
 
     public static void main(String[] args) throws IOException {
+      //  System.out.println(System.getProperty("user.dir"));
 
         try {
             CinemaRepository repository = new CinemaRepository();

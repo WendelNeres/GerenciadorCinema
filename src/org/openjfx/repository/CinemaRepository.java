@@ -25,7 +25,7 @@ public class CinemaRepository {
         this.listaDeSessoes = new ArrayList<>();
     }
     public void carregarSalas() {
-        String path = "C:\\Users\\wende\\Desktop\\projetos Spring\\GerenciadorCinema\\src\\org\\openjfx\\repository\\Salas.txt";
+        String path = "src/org/openjfx/repository/dados/Salas.txt";
         try (BufferedReader bufferedReader = new BufferedReader(new FileReader(path))) {
             String linha = "";
 
@@ -42,7 +42,7 @@ public class CinemaRepository {
     }
 
     public void salvarFilme(){
-        String path = "C:\\Users\\wende\\Desktop\\projetos Spring\\GerenciadorCinema\\src\\org\\openjfx\\repository\\Filmes.txt";
+        String path = "src/org/openjfx/repository/dados/Filmes.txt";
         try(BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(path))){
                 for (Filme filme : listaDeFilmes) {
                     String linha = filme.getId() + ";" + filme.getTitulo() + ";" + filme.getGenero() + ";"
@@ -56,7 +56,7 @@ public class CinemaRepository {
     }
 
     public void carregarFilmes(){
-        String path = "C:\\Users\\wende\\Desktop\\projetos Spring\\GerenciadorCinema\\src\\org\\openjfx\\repository\\Filmes.txt";
+        String path = "src/org/openjfx/repository/dados/Filmes.txt";
         try(BufferedReader bufferedReader = new BufferedReader(new FileReader(path))){
             String linha = "";
             while ((linha = bufferedReader.readLine()) != null){
@@ -72,7 +72,7 @@ public class CinemaRepository {
     }
 
     public void salvarSessao(){
-        String path = "C:\\Users\\wende\\Desktop\\projetos Spring\\GerenciadorCinema\\src\\org\\openjfx\\repository\\Sessoes.txt";
+        String path = "src/org/openjfx/repository/dados/Sessoes.txt";
         try(BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(path))){
             for (Sessao sessao : listaDeSessoes) {
                 String linha = sessao.getId() + ";" + sessao.getSalaProjecao().getNumeroDaSala() + ";" + sessao.getFilme().getId() + ";"
@@ -86,7 +86,7 @@ public class CinemaRepository {
     }
 
     public void carregarSessoes(){
-        String path = "C:\\Users\\wende\\Desktop\\projetos Spring\\GerenciadorCinema\\src\\org\\openjfx\\repository\\Sessoes.txt";
+        String path = "src/org/openjfx/repository/dados/Sessoes.txt";
         try(BufferedReader bufferedReader = new BufferedReader(new FileReader(path))) {
             String linha = "";
             while ((linha = bufferedReader.readLine()) != null){
@@ -127,7 +127,7 @@ public class CinemaRepository {
 
 
     public void salvarIngresso(){
-        String path = "C:\\Users\\wende\\Desktop\\projetos Spring\\GerenciadorCinema\\src\\org\\openjfx\\repository\\Ingressos.txt";
+        String path = "src/org/openjfx/repository/dados/Ingressos.txt";
         try(BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(path))){
 
             for (int i = 0; i < listaDeSessoes.size() ; i++){
@@ -148,7 +148,8 @@ public class CinemaRepository {
 
 
     public void carregarIngressos(){
-        String path = "C:\\Users\\wende\\Desktop\\projetos Spring\\GerenciadorCinema\\src\\org\\openjfx\\repository\\Ingressos.txt";
+        String path = "src/org/openjfx/repository/dados/Ingressos.txt";
+
         try (BufferedReader bufferedReader = new BufferedReader(new FileReader(path))){
             String linha= "";
             //leitura do arquivo
