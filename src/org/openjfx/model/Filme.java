@@ -58,4 +58,10 @@ public class Filme {
     public void setSinopse(String sinopse) {
         this.sinopse = sinopse;
     }
+
+
+    @Override
+    public String toString() {
+        return titulo;
+    }
 }

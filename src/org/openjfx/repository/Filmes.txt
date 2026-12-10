@@ -1,0 +1,3 @@
+Interestelar;Ficcao Cientifica;169;10;Uma equipe viaja pelo espaço em busca de um novo lar para a humanidade.
+Batman;Acao;152;14;Um vigilante combate o crime em Gotham.
+Divertida Mente 2;Animacao;96;5;Uma aventura pelo universo das emocoes.

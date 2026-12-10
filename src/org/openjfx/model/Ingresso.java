@@ -35,4 +35,6 @@ public class Ingresso {
     public void setAtivo(boolean ativo) {
         this.ativo = ativo;
     }
+
+
 }

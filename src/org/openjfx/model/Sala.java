@@ -20,4 +20,5 @@ public class Sala {
         return quantidadeAssentos;
     }
 
+
 }

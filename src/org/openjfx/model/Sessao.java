@@ -5,10 +5,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Sessao {
+    private final int id;
     private Sala salaProjecao;
+    private Filme filme;
     private LocalDateTime dataHoraSessao;
     private double precoIngresso;
-    private Filme filme;
+
     private List<Ingresso> ingressosVendidos;
 
     public Filme getFilme() {
@@ -19,7 +21,8 @@ public class Sessao {
         this.filme = filme;
     }
 
-    public Sessao(Sala salaProjecao, LocalDateTime dataHoraSessao, double precoIngresso, Filme filme) {
+    public Sessao(int id, Sala salaProjecao,Filme filme, LocalDateTime dataHoraSessao, double precoIngresso ) {
+        this.id = id;
         this.salaProjecao = salaProjecao;
         this.dataHoraSessao = dataHoraSessao;
         this.precoIngresso = precoIngresso;
@@ -27,6 +30,9 @@ public class Sessao {
         this.ingressosVendidos = new ArrayList<Ingresso>();
     }
 
+    public int getId(){
+        return id;
+    }
     public Sala getSalaProjecao() {
         return salaProjecao;
     }
