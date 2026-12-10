@@ -19,18 +19,19 @@ public class GerenciadorCinema {
         this.cinemaRepository  = cinemaRepository;
     }
 
-    public void cadastraFilme (Filme filme) throws IOException{
-        if (!cinemaRepository.getListaDeFilmes().contains(filme)){
-            cinemaRepository.getListaDeFilmes().add(filme);
-            cinemaRepository.salvarFilme();
-        }
-        throw new IOException("Filme já cadastrado no arquivo");
+    public void cadastraFilme(String titulo, String genero, int duracaoMinutos, int classificacaoIndicativa,
+                              String sinopse) throws IOException {
+
+
+        int id = cinemaRepository.gerarProximoIdFilme();
+        Filme filme = new Filme(id, titulo, genero, duracaoMinutos, classificacaoIndicativa, sinopse);
+        cinemaRepository.getListaDeFilmes().add(filme);
+        cinemaRepository.salvarFilme();
     }
     public void atualizarFilme (Filme filme) throws IOException{
         if (cinemaRepository.getListaDeFilmes().contains(filme)){
             cinemaRepository.salvarFilme();
         }else throw new IOException("Filme não encontrado no arquivo");
-
     }
     public void removeFilme(Filme filme) throws IOException, RuntimeException{
         if (!cinemaRepository.getListaDeFilmes().contains(filme)){
@@ -42,19 +43,17 @@ public class GerenciadorCinema {
                 throw new RuntimeException("Não é possível remover. "
                         + "O filme possui sessões cadastradas.");
             }
-
         }
-
         cinemaRepository.getListaDeFilmes().remove(filme);
         cinemaRepository.salvarFilme();
         System.out.println("Filme removido");
-
-
     }
 
     public void adicionaFilmeEmCartaz(Filme filme, int numeroSala){}
     public void removeFilmeEmCartaz(Filme filme, int numeroSala){}
-    public void cadastraSessao (Sessao sessao){}
+    public void cadastraSessao (Sessao sessao){
+        
+    }
 
     public void compraIngresso(Sessao sessao, int numeroAssento){}
 

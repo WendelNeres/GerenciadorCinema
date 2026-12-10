@@ -45,7 +45,7 @@ public class CinemaRepository {
         String path = "C:\\Users\\wende\\Desktop\\projetos Spring\\GerenciadorCinema\\src\\org\\openjfx\\repository\\Filmes.txt";
         try(BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(path))){
                 for (Filme filme : listaDeFilmes) {
-                    String linha = filme.getTitulo() + ";" + filme.getGenero() + ";"
+                    String linha = filme.getId() + ";" + filme.getTitulo() + ";" + filme.getGenero() + ";"
                             + filme.getDuracaoMinutos() + ";" + filme.getClassificacaoIndicativa() + ";" + filme.getSinopse();
                     bufferedWriter.write(linha);
                     bufferedWriter.newLine();
@@ -60,10 +60,10 @@ public class CinemaRepository {
         try(BufferedReader bufferedReader = new BufferedReader(new FileReader(path))){
             String linha = "";
             while ((linha = bufferedReader.readLine()) != null){
-                String[] linhaQuebrada = linha.split(";", 5);
-                Filme filme = new Filme(linhaQuebrada[0], linhaQuebrada[1],
-                        Integer.parseInt(linhaQuebrada[2]),
-                        Integer.parseInt(linhaQuebrada[3]), linhaQuebrada[4] );
+                String[] linhaQuebrada = linha.split(";", 6);
+                Filme filme = new Filme(Integer.parseInt(linhaQuebrada[0]), linhaQuebrada[1], linhaQuebrada[2],
+                        Integer.parseInt(linhaQuebrada[3]),
+                        Integer.parseInt(linhaQuebrada[4]), linhaQuebrada[5] );
                 listaDeFilmes.add(filme);
             }
         }catch (IOException e){
@@ -75,8 +75,7 @@ public class CinemaRepository {
         String path = "C:\\Users\\wende\\Desktop\\projetos Spring\\GerenciadorCinema\\src\\org\\openjfx\\repository\\Sessoes.txt";
         try(BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(path))){
             for (Sessao sessao : listaDeSessoes) {
-                int indexFilme = listaDeFilmes.indexOf(sessao.getFilme());
-                String linha = sessao.getId() + ";" + sessao.getSalaProjecao().getNumeroDaSala() + ";" + indexFilme + ";"
+                String linha = sessao.getId() + ";" + sessao.getSalaProjecao().getNumeroDaSala() + ";" + sessao.getFilme().getId() + ";"
                         + sessao.getDataHoraSessao() + ";" + sessao.getPrecoIngresso();
                 bufferedWriter.write(linha);
                 bufferedWriter.newLine();
@@ -94,9 +93,10 @@ public class CinemaRepository {
                 String[] linhaQuebrada = linha.split(";", 5);
 
                 Sala salaEncontrada = null;
+                Filme filmeEncontrado = null;
                 int idSessao = Integer.parseInt(linhaQuebrada[0]);
                 int numeroDaSala = Integer.parseInt(linhaQuebrada[1]);
-                int indiceFilme = Integer.parseInt(linhaQuebrada[2]);
+                int idFilme = Integer.parseInt(linhaQuebrada[2]);
                 LocalDateTime data =  LocalDateTime.parse(linhaQuebrada[3]);
                 double valorIngresso = Double.parseDouble(linhaQuebrada[4]);
 
@@ -107,12 +107,16 @@ public class CinemaRepository {
                         break;
                     }
                 }
-                if (salaEncontrada == null) throw new RuntimeException("Sala não encontrada");
+                for (Filme filme : listaDeFilmes){
+                    if (filme.getId() == idFilme){
+                        filmeEncontrado = filme;
+                        break;
+                    }
+                }
+                if (salaEncontrada == null || filmeEncontrado == null) throw new RuntimeException("Sala ou Filme não encontrado");
                 if (listaDeFilmes.size() > 0 && listaDeSalas.size() > 0) {
-                    if (listaDeFilmes.get(indiceFilme) != null) {
-                        Sessao sessao = new Sessao(idSessao, salaEncontrada, listaDeFilmes.get(indiceFilme),data, valorIngresso );
+                        Sessao sessao = new Sessao(idSessao, salaEncontrada, filmeEncontrado,data, valorIngresso );
                         listaDeSessoes.add(sessao);
-                    }else throw new RuntimeException("Filme não encontrado");
                 }else throw new RuntimeException("Lista de salas ou Filmes está vazia");
             }
         }catch (IOException e){
@@ -182,6 +186,16 @@ public class CinemaRepository {
         for (Sessao sessao : listaDeSessoes) {
             if (sessao.getId() > maiorId) {
                 maiorId = sessao.getId();
+            }
+        }
+        return maiorId + 1;
+    }
+
+    public int gerarProximoIdFilme() {
+        int maiorId = 100;
+        for (Filme filme : listaDeFilmes) {
+            if (filme.getId() > maiorId) {
+                maiorId = filme.getId();
             }
         }
         return maiorId + 1;

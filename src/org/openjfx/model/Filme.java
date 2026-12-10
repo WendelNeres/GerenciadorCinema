@@ -2,6 +2,7 @@ package org.openjfx.model;
 
 
 public class Filme {
+    private final int id;
     private String titulo;
     private String genero;
     private int duracaoMinutos;
@@ -9,16 +10,17 @@ public class Filme {
     private String sinopse;
 
 
-    public Filme(String titulo, String genero, int duracaoMinutos, int classificacaoIndicativa, String sinopse) {
-
+    public Filme(int id,String titulo, String genero, int duracaoMinutos, int classificacaoIndicativa, String sinopse) {
+        this.id = id;
         this.titulo = titulo;
         this.genero = genero;
         this.duracaoMinutos = duracaoMinutos;
         this.classificacaoIndicativa = classificacaoIndicativa;
         this.sinopse = sinopse;
     }
-
-
+    public int getId(){
+        return id;
+    }
     public String getTitulo() {
         return titulo;
     }
