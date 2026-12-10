@@ -5,9 +5,15 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.openjfx.model.Filme;
+import org.openjfx.repository.CinemaRepository;
+import org.openjfx.service.GerenciadorCinema;
+
+import java.io.IOException;
 
 
 public class MainApp extends Application {
+
 
     @Override
     public void start(Stage stage) throws Exception {

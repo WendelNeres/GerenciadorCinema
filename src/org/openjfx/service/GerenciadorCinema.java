@@ -5,26 +5,52 @@ import org.openjfx.model.Ingresso;
 import org.openjfx.model.Sala;
 import org.openjfx.model.Sessao;
 import org.openjfx.repository.CinemaRepository;
-
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 
 public class GerenciadorCinema {
-    CinemaRepository cinemaRepository ;
+    private CinemaRepository cinemaRepository ;
 
 
-
-    public GerenciadorCinema(){
-        cinemaRepository = new CinemaRepository();
+    public GerenciadorCinema(CinemaRepository cinemaRepository){
+        this.cinemaRepository  = cinemaRepository;
     }
 
-    public void cadastraFilme (Filme filme){
+    public void cadastraFilme (Filme filme) throws IOException{
+        if (!cinemaRepository.getListaDeFilmes().contains(filme)){
+            cinemaRepository.getListaDeFilmes().add(filme);
+            cinemaRepository.salvarFilme();
+        }
+        throw new IOException("Filme já cadastrado no arquivo");
+    }
+    public void atualizarFilme (Filme filme) throws IOException{
+        if (cinemaRepository.getListaDeFilmes().contains(filme)){
+            cinemaRepository.salvarFilme();
+        }else throw new IOException("Filme não encontrado no arquivo");
 
     }
-    public void atualizarFilme (Filme filme){}
-    public void removeFilme(Filme filme){}
+    public void removeFilme(Filme filme) throws IOException, RuntimeException{
+        if (!cinemaRepository.getListaDeFilmes().contains(filme)){
+            throw new IOException("Filme não encontrado!");
+        }
+
+        for (Sessao sessao : cinemaRepository.getListaDeSessoes()){
+            if (sessao.getFilme().equals(filme)) {
+                throw new RuntimeException("Não é possível remover. "
+                        + "O filme possui sessões cadastradas.");
+            }
+
+        }
+
+        cinemaRepository.getListaDeFilmes().remove(filme);
+        cinemaRepository.salvarFilme();
+        System.out.println("Filme removido");
+
+
+    }
 
     public void adicionaFilmeEmCartaz(Filme filme, int numeroSala){}
     public void removeFilmeEmCartaz(Filme filme, int numeroSala){}
@@ -37,60 +63,38 @@ public class GerenciadorCinema {
     public void geraRelatorio(Sessao sessao){}
 
 
+    public static void main(String[] args) throws IOException {
+
+        try {
+            CinemaRepository repository = new CinemaRepository();
+
+            repository.carregarSalas();
+            repository.carregarFilmes();
+            repository.carregarSessoes();
+            repository.carregarIngressos();
+
+            GerenciadorCinema gerenciadorCinema = new GerenciadorCinema(repository);
 
 
-    ///Teste de Carregamento dos arquivos
+          //  Filme filme = new Filme("Oppenheimer", "Drama", 180,"A história do físico responsável pelo projeto Manhattan.");
 
-    public static void main(String[] args) {
-        GerenciadorCinema gerenciadorCinema = new GerenciadorCinema();
-        gerenciadorCinema.cinemaRepository.carregarSalas();
-        gerenciadorCinema.cinemaRepository.carregarFilmes();
-        gerenciadorCinema.cinemaRepository.carregarSessoes();
-        gerenciadorCinema.cinemaRepository.carregarIngressos();
+          //  gerenciadorCinema.cadastraFilme(filme);
+          //  System.out.println("Filme Cadastrado");
+
+            Filme filme = repository.getListaDeFilmes().get(0);
+
+            filme.setTitulo("Interestelar - Edição Especial");
+            filme.setGenero("Ficção Científica");
+
+            gerenciadorCinema.atualizarFilme(filme);
+
+            gerenciadorCinema.removeFilme(filme);
 
 
-        gerenciadorCinema.cinemaRepository.salvarFilme();
-        gerenciadorCinema.cinemaRepository.salvarSessao();
-        gerenciadorCinema.cinemaRepository.salvarIngresso();
-
-        /*
-        for (Filme filme : gerenciadorCinema.cinemaRepository.getListaDeFilmes()){
-            System.out.println(
-                    "Filme: " + filme.getTitulo() + " -- Genero: " + filme.getGenero() + "-- Duracao: " + filme.getDuracaoMinutos()
-                    + "-- Classificacao Indicativa: " + filme.getClassificacaoIndicativa() + "-- Sinopse: " + filme.getSinopse()
-            );
+        }catch (IOException e){
+            System.out.println(e.getMessage());
         }
 
-        System.out.println("");
-        System.out.println("");
-        for(Sala sala :  gerenciadorCinema.cinemaRepository.getListaDeSalas()){
-            System.out.println(
-                    "Sala: " + sala.getNumeroDaSala() +  "| Assentos: " + sala.getQuantidadeAssentos()
-            );
-        }
-        System.out.println("");
-        System.out.println("");
-
-        for (Sessao sessao : gerenciadorCinema.cinemaRepository.getListaDeSessoes()){
-            System.out.println("Filme: " + sessao.getFilme().getTitulo());
-            for (Ingresso ingresso :  sessao.getIngressosVendidos()){
-                System.out.println("Numero do Assento: " + ingresso.getNumeroAssento() + "| Ativo: " + ingresso.isAtivo());
-            }
-        }
-
-
-        Sala sala = gerenciadorCinema.cinemaRepository.getListaDeSalas().get(0);
-        Filme filme = gerenciadorCinema.cinemaRepository.getListaDeFilmes().get(0);
-
-
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm");
-
-        String dataHoraFormatada = LocalDateTime.now().format(formatter);
-
-        Sessao sessao = new Sessao(sala,filme,LocalDateTime.parse(dataHoraFormatada),12);
-        gerenciadorCinema.cinemaRepository.salvarSessao(sessao);
-        System.out.println("Sessao salva");
-*/
 
 
 
@@ -99,7 +103,9 @@ public class GerenciadorCinema {
 
     }
 
-
-
-
 }
+
+
+
+
+
