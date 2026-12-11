@@ -33,7 +33,7 @@
                    GridPane.rowIndex="0"
                    GridPane.columnIndex="0"/>
 
-            <ComboBox fx:id="comboFilmes"
+            <ComboBox fx:id="campoFilmes"
                       promptText="Selecione o filme"
                       maxWidth="Infinity"
                       GridPane.rowIndex="0"
@@ -43,7 +43,7 @@
                    GridPane.rowIndex="1"
                    GridPane.columnIndex="0"/>
 
-            <ComboBox fx:id="comboSalas"
+            <ComboBox fx:id="campoSalas"
                       promptText="Selecione a sala"
                       maxWidth="Infinity"
                       GridPane.rowIndex="1"

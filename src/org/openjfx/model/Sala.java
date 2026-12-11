@@ -20,5 +20,10 @@ public class Sala {
         return quantidadeAssentos;
     }
 
+    @Override
+    public String toString() {
+        return "Sala " + numeroDaSala;
+    }
+
 
 }

@@ -20,6 +20,11 @@ public class GerenciadorCinema {
         this.cinemaRepository  = cinemaRepository;
     }
 
+
+    public List<Sala> consultaSalas(){
+        return cinemaRepository.getListaDeSalas();
+    }
+
     public void cadastraFilme(String titulo, String genero, int duracaoMinutos, int classificacaoIndicativa,
                               String sinopse) throws IOException {
         int id = cinemaRepository.gerarProximoIdFilme();
