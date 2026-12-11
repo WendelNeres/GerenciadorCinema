@@ -1,9 +1,6 @@
 package org.openjfx.service;
 
-import org.openjfx.model.Filme;
-import org.openjfx.model.Ingresso;
-import org.openjfx.model.Sala;
-import org.openjfx.model.Sessao;
+import org.openjfx.model.*;
 import org.openjfx.repository.CinemaRepository;
 import java.io.IOException;
 import java.time.DateTimeException;
@@ -163,13 +160,12 @@ public class GerenciadorCinema {
         return ingressos;
     }
 
-    public void geraRelatorio(int idSessao) {
+    public RelatorioSessao geraRelatorio(int idSessao) throws IOException {
 
         Sessao sessao = buscarSessaoPorId(idSessao);
 
         if (sessao == null) {
-            System.out.println("Sessão não encontrada!");
-            return;
+            throw new IOException("Sessão não encontrada!");
         }
 
         int ingressosVendidos = 0;
@@ -186,21 +182,12 @@ public class GerenciadorCinema {
             }
         }
 
-        System.out.println("\n===== RELATÓRIO DA SESSÃO =====");
-
-        System.out.println("Filme: " + sessao.getFilme().getTitulo());
-        System.out.println("ID da sessão: " + sessao.getId());
-        System.out.println("Sala: " + sessao.getSalaProjecao().getNumeroDaSala());
-        System.out.println("Data e horário: " + sessao.getDataHoraSessao());
-
-        System.out.println("--------------------------------");
-
-        System.out.println("Ingressos vendidos: " + ingressosVendidos);
-        System.out.println("Ingressos cancelados: " + ingressosCancelados);
-
-        System.out.printf("Faturamento total: R$ %.2f%n", faturamentoTotal);
-
-        System.out.println("================================");
+        return new RelatorioSessao(
+                sessao,
+                ingressosVendidos,
+                ingressosCancelados,
+                faturamentoTotal
+        );
     }
 
 
