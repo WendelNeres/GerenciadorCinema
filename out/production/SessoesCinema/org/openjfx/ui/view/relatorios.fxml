@@ -1,14 +1,112 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="org.openjfx.ui.controller.RelatoriosController"
-            prefHeight="400.0" prefWidth="600.0">
+<VBox xmlns="http://javafx.com/javafx/17.0.2-ea"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.openjfx.ui.controller.RelatoriosController"
+      spacing="15.0">
 
-</AnchorPane>
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Relatórios de Vendas"
+           styleClass="titulo-tela"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+
+        <Label text="Selecione a sessão:"/>
+
+        <ComboBox fx:id="comboSessoes"
+                  promptText="Selecione uma sessão"
+                  prefWidth="250"/>
+
+        <Button text="Gerar Relatório"
+                onAction="#gerarRelatorio"/>
+
+    </HBox>
+
+    <Separator/>
+
+    <VBox fx:id="areaRelatorio"
+          spacing="12"
+          visible="false"
+          managed="false">
+
+        <Label text="Relatório da Sessão"/>
+
+        <GridPane hgap="15" vgap="12">
+
+            <Label text="Filme:"
+                   GridPane.rowIndex="0"
+                   GridPane.columnIndex="0"/>
+
+            <Label fx:id="lblFilme"
+                   GridPane.rowIndex="0"
+                   GridPane.columnIndex="1"/>
+
+            <Label text="ID da Sessão:"
+                   GridPane.rowIndex="1"
+                   GridPane.columnIndex="0"/>
+
+            <Label fx:id="lblIdSessao"
+                   GridPane.rowIndex="1"
+                   GridPane.columnIndex="1"/>
+
+            <Label text="Sala:"
+                   GridPane.rowIndex="2"
+                   GridPane.columnIndex="0"/>
+
+            <Label fx:id="lblSala"
+                   GridPane.rowIndex="2"
+                   GridPane.columnIndex="1"/>
+
+            <Label text="Data e Horário:"
+                   GridPane.rowIndex="3"
+                   GridPane.columnIndex="0"/>
+
+            <Label fx:id="lblDataHora"
+                   GridPane.rowIndex="3"
+                   GridPane.columnIndex="1"/>
+
+        </GridPane>
+
+        <Separator/>
+
+        <Label text="Resumo das Vendas"/>
+
+        <GridPane hgap="15" vgap="12">
+
+            <Label text="Ingressos vendidos:"
+                   GridPane.rowIndex="0"
+                   GridPane.columnIndex="0"/>
+
+            <Label fx:id="lblVendidos"
+                   GridPane.rowIndex="0"
+                   GridPane.columnIndex="1"/>
+
+            <Label text="Ingressos cancelados:"
+                   GridPane.rowIndex="1"
+                   GridPane.columnIndex="0"/>
+
+            <Label fx:id="lblCancelados"
+                   GridPane.rowIndex="1"
+                   GridPane.columnIndex="1"/>
+
+            <Label text="Faturamento total:"
+                   GridPane.rowIndex="2"
+                   GridPane.columnIndex="0"/>
+
+            <Label fx:id="lblFaturamento"
+                   GridPane.rowIndex="2"
+                   GridPane.columnIndex="1"/>
+
+        </GridPane>
+
+    </VBox>
+
+</VBox>
+

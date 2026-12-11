@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.time.DateTimeException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -150,8 +151,16 @@ public class GerenciadorCinema {
                 break;
             }
         }
+    }
 
+    public List<Ingresso> consultarIngressos() {
+        List<Ingresso> ingressos = new ArrayList<>();
 
+        for (Sessao sessao : cinemaRepository.getListaDeSessoes()) {
+            ingressos.addAll(sessao.getIngressosVendidos());
+        }
+
+        return ingressos;
     }
 
     public void geraRelatorio(int idSessao) {

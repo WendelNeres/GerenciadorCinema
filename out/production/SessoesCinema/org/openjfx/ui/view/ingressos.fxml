@@ -1,14 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="org.openjfx.ui.controller.IngressosController"
-            prefHeight="400.0" prefWidth="600.0">
+<?import javafx.geometry.Insets?>
+<VBox xmlns="http://javafx.com/javafx/17.0.2-ea"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.openjfx.ui.controller.IngressosController"
+      spacing="15.0">
 
-</AnchorPane>
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Gerenciamento de Ingressos"
+           styleClass="titulo-principal"/>
+
+    <HBox spacing="10">
+        <Button text="Comprar Ingresso"
+                onAction="#mostrarFormularioIngresso"/>
+
+        <Button text="Cancelar Ingresso"
+                onAction="#cancelarIngresso"/>
+    </HBox>
+
+    <VBox fx:id="formularioIngresso"
+          spacing="10"
+          visible="false"
+          managed="false">
+
+        <Label text="Compra de Ingresso"/>
+
+        <Label text="Sessão:"/>
+        <ComboBox fx:id="campoSessoes"
+                  promptText="Selecione uma sessão"
+                  maxWidth="300"/>
+
+        <Label text="Número do assento:"/>
+        <TextField fx:id="campoAssento"
+                   promptText="Ex.: 15"
+                   maxWidth="300"/>
+
+        <HBox spacing="10">
+            <Button text="Confirmar Compra"
+                    onAction="#salvarIngresso"/>
+
+            <Button text="Cancelar"
+                    onAction="#cancelarFormulario"/>
+        </HBox>
+
+    </VBox>
+
+    <Label text="Ingressos cadastrados"/>
+
+    <TableView fx:id="tabelaIngressos"
+               VBox.vgrow="ALWAYS">
+
+        <columns>
+
+            <TableColumn fx:id="colFilme"
+                         text="Filme"
+                         prefWidth="180"/>
+
+            <TableColumn fx:id="colDataHora"
+                         text="Data/Horário"
+                         prefWidth="150"/>
+
+            <TableColumn fx:id="colAssento"
+                         text="Assento"
+                         prefWidth="90"/>
+
+            <TableColumn fx:id="colValor"
+                         text="Valor Pago"
+                         prefWidth="110"/>
+
+            <TableColumn fx:id="colSituacao"
+                         text="Situação"
+                         prefWidth="100"/>
+
+        </columns>
+
+    </TableView>
+
+</VBox>
+

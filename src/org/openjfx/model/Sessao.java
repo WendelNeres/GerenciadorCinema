@@ -1,6 +1,7 @@
 package org.openjfx.model;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -59,5 +60,13 @@ public class Sessao {
 
     public List<Ingresso> getIngressosVendidos() {
         return ingressosVendidos;
+    }
+
+    @Override
+    public String toString() {
+        return filme.getTitulo() + " - "
+                + dataHoraSessao.format(
+                DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
+        );
     }
 }

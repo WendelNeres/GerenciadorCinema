@@ -104,19 +104,19 @@
 
             <TableColumn fx:id="colId"
                          text="ID"
-                         prefWidth="40.0"/>
+                         prefWidth="60.0"/>
 
             <TableColumn fx:id="colTitulo"
                          text="Título"
-                         prefWidth="180.0"/>
+                         prefWidth="220.0"/>
 
             <TableColumn fx:id="colGenero"
                          text="Gênero"
-                         prefWidth="100.0"/>
+                         prefWidth="140.0"/>
 
             <TableColumn fx:id="colDuracao"
                          text="Duração (min)"
-                         prefWidth="90.0"/>
+                         prefWidth="110.0"/>
 
             <TableColumn fx:id="colClassificacao"
                          text="Classificação"
@@ -124,7 +124,7 @@
 
             <TableColumn fx:id="colSinopse"
                          text="Sinopse"
-                         prefWidth="220.0"/>
+                         prefWidth="300.0"/>
 
         </columns>
 
