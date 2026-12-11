@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.2-ea"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.openjfx.ui.controller.FilmesController"
+      spacing="15.0">
+
+    <Label text="Gerenciamento de Filmes"
+           styleClass="titulo-principal"/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+
+        <Button text="Novo Filme"
+                onAction="#mostrarFormularioFilme"/>
+
+        <Button text="Editar Filme"
+                onAction="#editarFilme"/>
+
+        <Button text="Remover Filme"
+                onAction="#removerFilme"/>
+
+    </HBox>
+
+    <VBox fx:id="formularioFilme"
+          spacing="10.0"
+          visible="false"
+          managed="false"
+          style="-fx-padding: 15; -fx-background-color: white;">
+
+        <Label fx:id="tituloFormulario"
+               text="Cadastrar Filme"
+               style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+        <GridPane hgap="10.0" vgap="10.0">
+
+            <Label text="Título:"
+                   GridPane.rowIndex="0"
+                   GridPane.columnIndex="0"/>
+
+            <TextField fx:id="campoTitulo"
+                       promptText="Título do filme"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="1"/>
+
+            <Label text="Gênero:"
+                   GridPane.rowIndex="1"
+                   GridPane.columnIndex="0"/>
+
+            <TextField fx:id="campoGenero"
+                       promptText="Gênero"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="1"/>
+
+            <Label text="Duração (min):"
+                   GridPane.rowIndex="2"
+                   GridPane.columnIndex="0"/>
+
+            <TextField fx:id="campoDuracao"
+                       promptText="Ex.: 120"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="1"/>
+
+            <Label text="Classificação:"
+                   GridPane.rowIndex="3"
+                   GridPane.columnIndex="0"/>
+
+            <TextField fx:id="campoClassificacao"
+                       promptText="Ex.: 12"
+                       GridPane.rowIndex="3"
+                       GridPane.columnIndex="1"/>
+
+            <Label text="Sinopse:"
+                   GridPane.rowIndex="4"
+                   GridPane.columnIndex="0"/>
+
+            <TextArea fx:id="campoSinopse"
+                      promptText="Descrição do filme"
+                      prefRowCount="3"
+                      wrapText="true"
+                      GridPane.rowIndex="4"
+                      GridPane.columnIndex="1"/>
+
+        </GridPane>
+
+        <HBox spacing="10.0" alignment="CENTER_RIGHT">
+
+            <Button text="Cancelar"
+                    onAction="#cancelarCadastroFilme"/>
+
+            <Button text="Salvar"
+                    onAction="#salvarFilme"/>
+
+        </HBox>
+
+    </VBox>
+
+    <TableView fx:id="tabelaFilmes"
+               VBox.vgrow="ALWAYS">
+
+        <columns>
+
+            <TableColumn fx:id="colId"
+                         text="ID"
+                         prefWidth="40.0"/>
+
+            <TableColumn fx:id="colTitulo"
+                         text="Título"
+                         prefWidth="180.0"/>
+
+            <TableColumn fx:id="colGenero"
+                         text="Gênero"
+                         prefWidth="100.0"/>
+
+            <TableColumn fx:id="colDuracao"
+                         text="Duração (min)"
+                         prefWidth="90.0"/>
+
+            <TableColumn fx:id="colClassificacao"
+                         text="Classificação"
+                         prefWidth="100.0"/>
+
+            <TableColumn fx:id="colSinopse"
+                         text="Sinopse"
+                         prefWidth="220.0"/>
+
+        </columns>
+
+    </TableView>
+
+</VBox>

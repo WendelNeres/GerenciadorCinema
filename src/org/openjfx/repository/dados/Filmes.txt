@@ -2,3 +2,4 @@
 102;Batman;Ação;152;14;Um vigilante combate o crime em Gotham.
 103;Divertida Mente 2;Animação;96;0;Uma aventura pelo universo das emoções.
 104;Toy Story;Desenho;80;5;Filme Muito Legal
+105;Teste;Teste;50;6;Teste

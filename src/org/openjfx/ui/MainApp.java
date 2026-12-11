@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.openjfx.repository.CinemaRepository;
 import org.openjfx.service.GerenciadorCinema;
+import org.openjfx.ui.controller.MainController;
 
 
 public class MainApp extends Application {
@@ -22,16 +23,16 @@ public class MainApp extends Application {
 
         GerenciadorCinema gerenciadorCinema = new GerenciadorCinema(cinemaRepository);
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("scene.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("view/scene.fxml"));
 
         Parent root = fxmlLoader.load();
 
-        FXMLController fxmlController = fxmlLoader.getController();
+        MainController fxmlController = fxmlLoader.getController();
 
         fxmlController.setGerenciadorCinema(gerenciadorCinema);
 
         Scene scene = new Scene(root);
-        scene.getStylesheets().add(getClass().getResource("styles.css").toExternalForm());
+        scene.getStylesheets().add(getClass().getResource("styles/styles.css").toExternalForm());
 
         stage.setTitle("Gerenciador de Cinema");
         stage.setScene(scene);

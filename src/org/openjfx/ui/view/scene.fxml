@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="600.0"
+            prefWidth="900.0"
+            xmlns="http://javafx.com/javafx/17.0.2-ea"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.openjfx.ui.controller.MainController">
+
+    <left>
+        <VBox prefWidth="200.0"
+              spacing="15.0"
+              styleClass="menu-lateral">
+
+            <Label text="CINEMA"
+                   styleClass="titulo-menu"/>
+
+            <Separator/>
+
+            <Button text="Filmes"
+                    onAction="#abrirFilmes"
+                    maxWidth="Infinity"/>
+
+            <Button text="Sessões"
+                    onAction="#abrirSessoes"
+                    maxWidth="Infinity"/>
+
+            <Button text="Ingressos"
+                    onAction="#abrirIngressos"
+                    maxWidth="Infinity"/>
+
+            <Button text="Relatórios"
+                    onAction="#abrirRelatorios"
+                    maxWidth="Infinity"/>
+
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="areaConteudo"
+                   styleClass="area-conteudo">
+
+            <VBox alignment="CENTER"
+                  spacing="15.0">
+
+                <Label text="Gerenciador de Cinema"
+                       styleClass="titulo-principal"/>
+
+                <Label text="Selecione uma opção no menu lateral."/>
+
+            </VBox>
+
+        </StackPane>
+    </center>
+
+</BorderPane>
