@@ -1,3 +1,4 @@
-101;Interestelar - Edição Especial;Ficção Científica;169;10;Uma equipe viaja pelo espaço.
+101;Interestelar - Edição Especial;Ficção Científica;150;10;Uma equipe viaja pelo espaço.
 102;Batman;Ação;152;14;Um vigilante combate o crime em Gotham.
 103;Divertida Mente 2;Animação;96;0;Uma aventura pelo universo das emoções.
+104;Toy Story;Desenho;80;5;Filme Muito Legal

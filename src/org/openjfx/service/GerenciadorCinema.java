@@ -39,15 +39,18 @@ public class GerenciadorCinema {
 
         for (Sessao sessao : cinemaRepository.getListaDeSessoes()){
             if (sessao.getFilme().equals(filme)) {
-                throw new RuntimeException("Não é possível remover. "
+                throw new IOException("Não é possível remover. "
                         + "O filme possui sessões cadastradas.");
             }
         }
         cinemaRepository.getListaDeFilmes().remove(filme);
         cinemaRepository.salvarFilme();
-        System.out.println("Filme removido");
     }
-    public void cadastraSessao (int idFilme, int numeroSala, LocalDateTime dataHoraSessao, double precoIngresso){
+
+    public List<Filme> consultarFilmes() {
+        return cinemaRepository.getListaDeFilmes();
+    }
+    public void cadastraSessao (int idFilme, int numeroSala, LocalDateTime dataHoraSessao, double precoIngresso) throws IOException{
         Filme filmeEncontrado = null;
         Sala salaEncontrada = null;
 
@@ -64,9 +67,9 @@ public class GerenciadorCinema {
             }
         }
 
-        if (filmeEncontrado == null) throw new RuntimeException("Filme não encontrado");
-        if (salaEncontrada == null) throw new RuntimeException("Sala não encontrada");
-        if (precoIngresso <= 0 ) throw new RuntimeException("Preco invalido para o ingresso");
+        if (filmeEncontrado == null) throw new IOException("Filme não encontrado");
+        if (salaEncontrada == null) throw new IOException("Sala não encontrada");
+        if (precoIngresso <= 0 ) throw new IOException("Preco invalido para o ingresso");
 
         int id = cinemaRepository.gerarProximoIdSessao();
 
@@ -93,18 +96,18 @@ public class GerenciadorCinema {
         return null;
     }
 
-    public void compraIngresso(int idSessao, int numeroAssento){
+    public void compraIngresso(int idSessao, int numeroAssento) throws IOException{
 
         Sessao sessaoEncontrada = buscarSessaoPorId(idSessao);
 
-        if (sessaoEncontrada == null) throw  new RuntimeException("Sessao não encontrada");
+        if (sessaoEncontrada == null) throw  new IOException("Sessao não encontrada");
         if ( numeroAssento < 1 || numeroAssento > sessaoEncontrada.getSalaProjecao().getQuantidadeAssentos()) {
-            throw new RuntimeException("Numero do Assento Invalido");
+            throw new IOException("Numero do Assento Invalido");
         }
 
         for (Ingresso ingresso : sessaoEncontrada.getIngressosVendidos()){
             if (ingresso.getNumeroAssento() == numeroAssento && ingresso.isAtivo()){
-                throw new RuntimeException("Assento já ocupado");
+                throw new IOException("Assento já ocupado");
             }
         }
 
@@ -118,13 +121,13 @@ public class GerenciadorCinema {
 
 
 
-    public void cancelaIngresso(int idSessao, int numeroAssento){
+    public void cancelaIngresso(int idSessao, int numeroAssento) throws IOException{
 
         Sessao sessaoEncontrada = buscarSessaoPorId(idSessao);
 
-        if (sessaoEncontrada == null) throw  new RuntimeException("Sessao não encontrada");
+        if (sessaoEncontrada == null) throw  new IOException("Sessao não encontrada");
         if ( numeroAssento < 1 || numeroAssento > sessaoEncontrada.getSalaProjecao().getQuantidadeAssentos()) {
-            throw new RuntimeException("Numero do Assento Invalido");
+            throw new IOException("Numero do Assento Invalido");
         }
 
 
@@ -132,7 +135,7 @@ public class GerenciadorCinema {
 
         // Verifica se o prazo de cancelamento foi ultrapassado
         if (LocalDateTime.now().isAfter(limiteCancelamento)) {
-           throw new DateTimeException("Prazo Ultrapassado");
+           throw new IOException("Prazo Ultrapassado");
         }
 
         for (Ingresso ingresso : sessaoEncontrada.getIngressosVendidos()){
@@ -187,35 +190,7 @@ public class GerenciadorCinema {
     }
 
 
-    public static void main(String[] args) throws IOException {
-      //  System.out.println(System.getProperty("user.dir"));
 
-        try {
-            CinemaRepository repository = new CinemaRepository();
-
-            repository.carregarSalas();
-            repository.carregarFilmes();
-            repository.carregarSessoes();
-            repository.carregarIngressos();
-
-            GerenciadorCinema gerenciadorCinema = new GerenciadorCinema(repository);
-
-            Filme filme = repository.getListaDeFilmes().get(0);
-            filme.setTitulo("Interestelar - Edição Especial");
-            filme.setGenero("Ficção Científica");
-            gerenciadorCinema.atualizarFilme(filme);
-
-            gerenciadorCinema.cadastraSessao(102, 2,
-                    LocalDateTime.of(2026, 12, 15, 15, 0),45.00);
-
-            gerenciadorCinema.compraIngresso(1002, 30);
-            gerenciadorCinema.cancelaIngresso(1001, 25);
-            gerenciadorCinema.geraRelatorio(1001);
-
-        }catch (IOException e){
-            System.out.println(e.getMessage());
-        }
-    }
 
 }
 

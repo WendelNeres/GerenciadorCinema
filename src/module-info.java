@@ -1,6 +1,8 @@
-module hellofx {
+module gerenciadorCinema {
     requires javafx.controls;
     requires javafx.fxml;
-    opens org.openjfx to javafx.fxml;
-    exports org.openjfx;
+    opens org.openjfx.ui to javafx.fxml;
+    opens org.openjfx.model to javafx.base;
+    exports org.openjfx.ui;
+
 }
